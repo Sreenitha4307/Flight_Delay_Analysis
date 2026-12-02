@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Flight Delay Analysis Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>Flight Analysis</h2>
+
+    <a href="#dashboard">Dashboard</a>
+    <a href="#filters">Dashboard Filters</a>
+    <a href="#airline">Airline Analysis</a>
+    <a href="#causes">Delay Causes</a>
+    <a href="#monthly">Monthly Trends</a>
+    <a href="#airport">Airport Analysis</a>
+    <a href="#routes">Route Analysis</a>
+    <a href="#relationship">Delay Relationship</a>
+    <a href="#reports">Download Reports</a>
+    <a href="#about">About Project</a>
+
+</div>
+
+
+<main class="main-content">
+
+    <header>
+
+        <h1>Flight Delay Analysis Dashboard</h1>
+
+        <p>
+            Analyzing airlines, airports, routes and flight delays
+        </p>
+
+    </header>
+
+
+    <!-- DASHBOARD FILTERS -->
+
+    <section id="filters">
+
+        <h2>Dashboard Filters</h2>
+
+        <div class="filter-container">
+
+            <div>
+                <label>Airline</label>
+
+                <select id="airlineFilter">
+                    <option value="all">All Airlines</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Airport</label>
+
+                <select id="airportFilter">
+                    <option value="all">All Airports</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Month</label>
+
+                <select id="monthFilter">
+                    <option value="all">All Months</option>
+                </select>
+            </div>
+
+            <button id="resetFilters">
+                Reset Filters
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- FILTER SUMMARY -->
+
+    <section id="summarySection">
+
+        <h2>Filtered Analysis Summary</h2>
+
+        <p id="summaryMessage">
+            Select a filter to view detailed information.
+        </p>
+
+        <div class="summary-results" id="summaryResults">
+
+            <div class="summary-card" id="airlineSummary">
+
+                <h3 id="summaryAirline">Airline</h3>
+
+                <p>Total Flights:
+                    <span id="airlineFlights"></span>
+                </p>
+
+                <p>Average Delay:
+                    <span id="airlineDelay"></span>
+                </p>
+
+                <p>Delayed Flights:
+                    <span id="airlineDelayed"></span>
+                </p>
+
+                <p id="airlineExplanation"></p>
+
+            </div>
+
+
+            <div class="summary-card" id="airportSummary">
+
+                <h3 id="summaryAirport">Airport</h3>
+
+                <h4>Origin Analysis</h4>
+
+                <p>Flights:
+                    <span id="originFlights"></span>
+                </p>
+
+                <p>Average Delay:
+                    <span id="originDelay"></span>
+                </p>
+
+                <p>Delayed Flights:
+                    <span id="originDelayed"></span>
+                </p>
+
+                <h4>Destination Analysis</h4>
+
+                <p>Flights:
+                    <span id="destinationFlights"></span>
+                </p>
+
+                <p>Average Delay:
+                    <span id="destinationDelay"></span>
+                </p>
+
+                <p>Delayed Flights:
+                    <span id="destinationDelayed"></span>
+                </p>
+
+                <p id="airportExplanation"></p>
+
+            </div>
+
+
+            <div class="summary-card" id="monthSummary">
+
+                <h3 id="summaryMonth">Month</h3>
+
+                <p>Total Flights:
+                    <span id="monthFlights"></span>
+                </p>
+
+                <p>Average Delay:
+                    <span id="monthDelay"></span>
+                </p>
+
+                <p>Delayed Flights:
+                    <span id="monthDelayed"></span>
+                </p>
+
+                <p id="monthExplanation"></p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD OVERVIEW -->
+
+    <section id="dashboard">
+
+        <h2>Dashboard Overview</h2>
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+
+                <h3>Total Flights</h3>
+
+                <p id="totalFlights">Loading...</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Average Arrival Delay</h3>
+
+                <p id="averageDelay">Loading...</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AIRLINE ANALYSIS -->
+
+    <section id="airline">
+
+        <h2>Airline Analysis</h2>
+
+        <div class="chart-container">
+
+            <canvas id="airlineChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- DELAY CAUSES -->
+
+    <section id="causes">
+
+        <h2>Flight Delay Causes</h2>
+
+        <div class="chart-container">
+
+            <canvas id="causeChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- MONTHLY ANALYSIS -->
+
+    <section id="monthly">
+
+        <h2>Monthly Delay Trends</h2>
+
+        <div class="chart-container">
+
+            <canvas id="monthlyChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- AIRPORT ANALYSIS -->
+
+    <section id="airport">
+
+        <h2>Airport Analysis</h2>
+
+        <div class="chart-grid">
+
+            <div class="chart-container">
+
+                <h3>Origin Airport Analysis</h3>
+
+                <canvas id="originChart"></canvas>
+
+            </div>
+
+            <div class="chart-container">
+
+                <h3>Destination Airport Analysis</h3>
+
+                <canvas id="destinationChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ROUTE ANALYSIS -->
+
+    <section id="routes">
+
+        <h2>Route Analysis</h2>
+
+        <div class="chart-container">
+
+            <canvas id="routeChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- NEW: DELAY RELATIONSHIP -->
+
+    <section id="relationship">
+
+        <h2>Departure vs Arrival Delay Relationship</h2>
+
+        <p>
+            This analysis shows how departure delays are related
+            to arrival delays.
+        </p>
+
+        <div class="relationship-stats">
+
+            <div class="stat-card">
+
+                <h3>Correlation</h3>
+
+                <p id="correlationValue">Loading...</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Records Analyzed</h3>
+
+                <p id="relationshipRecords">Loading...</p>
+
+            </div>
+
+        </div>
+
+        <div class="chart-container">
+
+            <canvas id="relationshipChart"></canvas>
+
+        </div>
+
+        <div class="insight-card">
+
+            <h3>Analysis Insight</h3>
+
+            <p id="relationshipInsight">
+                Loading relationship analysis...
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- NEW: DOWNLOAD REPORTS -->
+
+    <section id="reports">
+
+        <h2>Download Analysis Reports</h2>
+
+        <p>
+            Download the analysis results as CSV files
+            for further examination.
+        </p>
+
+        <div class="download-grid">
+
+            <button onclick="downloadReport('airline')">
+                Download Airline Report
+            </button>
+
+            <button onclick="downloadReport('airport_origin')">
+                Download Origin Airport Report
+            </button>
+
+            <button onclick="downloadReport('airport_destination')">
+                Download Destination Airport Report
+            </button>
+
+            <button onclick="downloadReport('monthly')">
+                Download Monthly Report
+            </button>
+
+            <button onclick="downloadReport('route')">
+                Download Route Report
+            </button>
+
+            <button onclick="downloadReport('delay_relationship')">
+                Download Delay Relationship Report
+            </button>
+
+            <button onclick="downloadReport('causes')">
+                Download Causes Report
+            </button>
+
+        </div>
+
+        <div class="download-all">
+
+            <button onclick="downloadAllReports()">
+                Download All Reports (ZIP)
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <h2>About Project</h2>
+
+        <p>
+            Flight Delay Analysis is a Big Data analytics project
+            that studies flight delays, airlines, airports,
+            routes and delay causes.
+        </p>
+
+        <p>
+            Technologies Used:
+            Hadoop, HDFS, Apache Hive, Python, Flask,
+            Pandas, HTML, CSS, JavaScript and Chart.js.
+        </p>
+
+        <p>
+            Dataset: 7,049,869 flight records.
+        </p>
+
+    </section>
+
+
+    <footer>
+
+        <p>Flight Delay Analysis Dashboard</p>
+
+    </footer>
+
+</main>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

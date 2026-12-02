@@ -1,0 +1,6 @@
+full_dataset/flights_complete.csv
+analysis_results/.*.crc
+__pycache__/
+*.py[cod]
+.venv/
+venv/
